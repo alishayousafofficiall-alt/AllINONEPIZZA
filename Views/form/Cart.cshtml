@@ -1,0 +1,119 @@
+﻿@await Html.PartialAsync("_header")
+@model IEnumerable<WebApplication4.Models.Cart>
+
+<div class="cart-page container mt-4">
+    <h2 class="text-center mb-4" style="color:#ff3300;">Your Cart</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">Cart is empty</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table cart-table">
+            <thead>
+                <tr style="background: linear-gradient(135deg, #ff4d4d, #ff9900); color: #fff;">
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Product.Name</td>
+                        <td>@item.Quantity</td>
+                        <td>Rs @item.Product.Price</td>
+                        <td>Rs @(item.Quantity* item.Product.Price)</td>
+                        <td>
+                            <form asp-action="UpdateCart" method="post" class="d-inline">
+                                <input type="hidden" name="cartId" value="@item.Id" />
+                                <button name="action" value="increase" class="btn btn-sm btn-success">+</button>
+                                <button name="action" value="decrease" class="btn btn-sm btn-warning">-</button>
+                                <button name="action" value="remove" class="btn btn-sm btn-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-3">
+        <a asp-action="Checkout" class="btn checkout-btn">Proceed to Checkout</a>
+    </div>
+</div>
+
+@await Html.PartialAsync("_footer")
+
+<style>
+    /* ---------------- GLOBAL BODY ---------------- */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900);
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ---------------- CART TABLE ---------------- */
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #fff8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+        .cart-table th, .cart-table td {
+            padding: 12px 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .cart-table tr:nth-child(even) {
+            background-color: #fff2e6;
+        }
+
+        .cart-table tr:hover {
+            background-color: #ffe0b3;
+            transition: 0.3s;
+        }
+
+        .cart-table th {
+            font-weight: 600;
+        }
+
+    /* ---------------- CART BUTTONS ---------------- */
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 13px;
+        border-radius: 6px;
+        transition: transform 0.2s ease;
+    }
+
+        .btn-sm:hover {
+            transform: translateY(-2px);
+        }
+
+    .checkout-btn {
+        background: linear-gradient(135deg, #ff4d4d, #ff9900);
+        color: #fff;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #ff9900, #ff3300);
+            transform: translateY(-2px);
+        }
+
+</style>

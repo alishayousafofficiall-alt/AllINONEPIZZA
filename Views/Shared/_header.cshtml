@@ -1,0 +1,224 @@
+﻿@using WebApplication4.Models
+@inject WebApplication4.Models.WebDbContext _Db
+
+
+@{
+    var categories = _Db?.Categories?.ToList() ?? new List<Category>();
+    var userEmail = Context.Session.GetString("UserEmail");
+
+    Users? user = null;
+    int cartCount = 0;
+    bool isAdmin = false;
+
+    if (!string.IsNullOrEmpty(userEmail))
+    {
+        user = _Db.Users.FirstOrDefault(u => u.Email == userEmail);
+        if (user != null)
+        {
+            isAdmin = user.Role.ToLower() == "admin";
+            if (!isAdmin)
+            {
+                cartCount = _Db.Carts.Where(c => c.UserId == user.Id).Sum(c => c.Quantity);
+            }
+        }
+    }
+}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center" asp-controller="Form" asp-action="Index">
+            <img src="~/images/Logo.jpg" class="brand-logo me-2" /> AllINONEPIZZA
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" asp-controller="Form" asp-action="Index">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-white"
+                       href="#"
+                       id="catDrop"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Categories
+                    </a>
+
+                    <ul class="dropdown-menu p-3" aria-labelledby="catDrop">
+
+                        <li class="mb-2 text-center">
+                            <a asp-controller="Form" asp-action="AllCategories" class="btn btn-warning w-100">
+                                All Categories
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+
+                        @foreach (var category in categories)
+                        {
+                            <li class="text-center" style="display:inline-block; width:90px; margin:6px;">
+                                <a asp-controller="Form" asp-action="Products" asp-route-id="@category.Id" class="d-block">
+                                    <img src="@Url.Content(category.ImageUrl)" style="width:60px; height:60px; border-radius:50%; object-fit:cover;" />
+                                    <div class="small">@category.Name</div>
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+                </li>
+
+            </ul>  
+
+
+
+            <!-- SEARCH BAR -->
+            <form class="d-flex me-3" method="get" asp-controller="Form" asp-action="Search">
+                <input class="form-control me-2" type="search" name="query" placeholder="Search..." />
+                <button class="btn btn-outline-warning text-dark">Search</button>
+            </form>
+
+            <!-- RIGHT NAV -->
+            <ul class="navbar-nav ms-auto">
+                @if (user != null)
+                {
+                    @if (!isAdmin)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="/Form/Cart">Cart (@cartCount)</a>
+                        </li>
+                    }
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+                            Hello, @user.FirstName
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (isAdmin)
+                            {
+                                <li><a class="dropdown-item" asp-controller="Admin" asp-action="AdminDashboard">Admin Dashboard</a></li>
+                                <li><a class="dropdown-item" asp-controller="Form" asp-action="Profile">My Profile</a></li>
+                            }
+                            else
+                            {
+                                <li><a class="dropdown-item" asp-controller="Form" asp-action="Profile">My Profile</a></li>
+                                <li><a class="dropdown-item" asp-controller="Form" asp-action="Orders">My Orders</a></li>
+                            }
+                            <li><a class="dropdown-item" asp-controller="Form" asp-action="Logout">Logout</a></li>
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item"><a class="nav-link text-white" asp-controller="Form" asp-action="Login">Login</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" asp-controller="Form" asp-action="Register">Register</a></li>
+                }
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+
+<script>
+    $(function () {
+        // Add-to-cart AJAX
+        $(".add-to-cart-form").submit(function (e) {
+            e.preventDefault();
+
+            $.post("/Form/AddToCart", {
+                productId: $(this).data("product-id"),
+                quantity: 1
+            }, function (res) {
+                if (res.success) {
+                    $("#cart-count").text(res.cartCount);
+                    alert(res.message);
+                } else {
+                    alert(res.message);
+                }
+            });
+        });
+    });
+</script>
+<style>
+    .brand-logo {
+        width: 40px; /* size adjust karein */
+        height: 40px;
+        border-radius: 50%; /* circular */
+        object-fit: cover; /* image properly fit ho */
+        border: 2px solid #ff9900; /* optional border theme ke liye */
+    }
+        /* Categories grid inside dropdown */
+    /* Dropdown width */
+    .category-dropdown {
+        min-width: 340px;
+    }
+
+    /* All Categories Button */
+    .all-cat-btn {
+        background: linear-gradient(135deg, #ff9800, #ff5722);
+        color: #fff;
+        font-weight: 600;
+        border-radius: 25px;
+        padding: 8px;
+    }
+
+        .all-cat-btn:hover {
+            background: linear-gradient(135deg, #ff5722, #e64a19);
+            color: #fff;
+        }
+
+    /* Category item */
+    .category-item {
+        display: inline-block;
+        width: 90px;
+        margin: 6px;
+        text-align: center;
+    }
+
+    /* Category link */
+    .category-link {
+        text-decoration: none;
+        color: #333;
+        display: block;
+    }
+
+        /* Image */
+        .category-link img {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .category-link:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-link div {
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+/* Settings dropdown on right */
+.navbar-nav.ms-auto .settings-dropdown {
+    margin-right: 15px;
+}
+
+    .dropdown-menu {
+        z-index: 2000;
+    }
+    /* Navbar should be topmost */
+    .navbar {
+        position: relative;
+        z-index: 1055;
+    }
+    </style>

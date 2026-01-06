@@ -1,0 +1,32 @@
+﻿@await Html.PartialAsync("_header")
+<link rel="stylesheet" href="~/css/site.css" />
+@model IEnumerable<WebApplication4.Models.Users>
+@{
+    ViewBag.Title = "Users";
+}
+
+<h2>Users List</h2>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.FirstName @user.LastName</td>
+                <td>@user.Email</td>
+                <td>@user.Role</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_footer")

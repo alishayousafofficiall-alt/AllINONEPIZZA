@@ -1,0 +1,171 @@
+﻿@model WebApplication4.Models.Product
+@await Html.PartialAsync("_header")
+
+<div class="container product-details-container mt-5">
+    <div class="row align-items-center">
+        <!-- Product Image -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="@Model.ImageUrl" class="product-image img-fluid rounded shadow-sm" alt="@Model.Name" />
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-md-6">
+            <h2 class="product-title">@Model.Name</h2>
+
+            @if (Model.NewDeal)
+            {
+                <span class="badge bg-success mb-2">NewDeal</span>
+            }
+
+            <h5 class="text-muted mb-3">Category: @Model.Category?.Name</h5>
+            <p class="product-description">@Model.Description</p>
+            <p><strong>Stock:</strong> @Model.Stock</p>
+            <p class="text-success product-price"><strong>Price:</strong> @Model.Price.ToString("C")</p>
+
+            <div class="mt-4">
+                <form class="add-to-cart-form d-inline" data-product-id="@Model.Id">
+                    <button type="submit" class="btn btn-warning btn-lg">Add to Cart</button>
+                </form>
+
+                <form asp-controller="Form" asp-action="BuyNow" method="post" class="d-inline ms-2">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" class="btn btn-success btn-lg">Buy Now</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <style >
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900); /* fast-food gradient */
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ---------------- CONTAINER ---------------- */
+    .product-details-container {
+        padding: 30px 15px;
+        background-color: #fff5e6; /* warm cream background */
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+        /* ---------------- PRODUCT IMAGE ---------------- */
+        .product-details-container .product-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+            .product-details-container .product-image:hover {
+                transform: scale(1.03);
+            }
+
+    /* ---------------- PRODUCT TITLE ---------------- */
+    .product-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ff3300; /* vibrant red */
+        margin-bottom: 10px;
+    }
+
+    /* ---------------- BADGE ---------------- */
+    .badge.bg-success {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+        background-color: #ff9900 !important; /* orange badge */
+        color: #fff;
+        border-radius: 6px;
+    }
+
+    /* ---------------- CATEGORY TEXT ---------------- */
+    .text-muted {
+        font-size: 1rem;
+        margin-bottom: 15px;
+        color: #ff6600; /* warm orange text */
+    }
+
+    /* ---------------- PRODUCT DESCRIPTION ---------------- */
+    .product-description {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    /* ---------------- STOCK ---------------- */
+    strong {
+        font-weight: 600;
+        color: #ff4d4d;
+    }
+
+    /* ---------------- PRICE ---------------- */
+    .product-price {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #ff4d4d; /* red price for fast-food vibe */
+        margin-bottom: 20px;
+    }
+
+    /* ---------------- BUTTONS ---------------- */
+    .add-to-cart-form button,
+    form button {
+        padding: 12px 25px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff4d4d, #ff6600); /* red-orange gradient */
+        color: white;
+        transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+        .add-to-cart-form button:hover,
+        form button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #ff9900, #ff3300); /* hover gradient */
+        }
+
+    /* ---------------- BUTTON SPACING ---------------- */
+    .d-inline.ms-2 {
+        margin-left: 10px;
+    }
+</style>
+
+  
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function(){
+        $(".add-to-cart-form").submit(function(e){
+            e.preventDefault();
+
+            var productId = $(this).data("product-id");
+
+            $.post("/form/AddToCart", { productId: productId, quantity: 1 }, function(res){
+                if(res.success){
+                    alert(res.message); // ✅ Success message
+                    $("#cart-count").text(res.cartCount); // ✅ Update navbar
+                } else {
+                    alert(res.message);
+                }
+            });
+        });
+    });
+</script>
+
+@await Html.PartialAsync("_footer")

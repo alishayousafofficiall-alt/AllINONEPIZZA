@@ -1,0 +1,41 @@
+﻿@await Html.PartialAsync("_header")
+<link rel="stylesheet" href="~/css/site.css" />
+@model IEnumerable<WebApplication4.Models.Product>
+@{
+    ViewBag.Title = "Products";
+}
+
+<h2>Products List</h2>
+<a class="btn btn-success mb-2" href="@Url.Action("AddProduct", "Admin")">Add New Product</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>New Deal</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prod in Model)
+        {
+            <tr>
+                <td>@prod.Id</td>
+                <td>@prod.Name</td>
+                <td>@prod.Category?.Name</td>
+                <td>@prod.Price</td>
+                <td>@prod.Stock</td>
+                <td>@(prod.NewDeal ? "Yes" : "No")</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" href="@Url.Action("EditProduct", "Admin", new { id = prod.Id })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("DeleteProduct", "Admin", new { id = prod.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_footer")

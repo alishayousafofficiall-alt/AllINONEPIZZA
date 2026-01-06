@@ -1,0 +1,64 @@
+﻿@await Html.PartialAsync("_header")
+<link rel="stylesheet" href="~/css/site.css" />
+
+<div class="order-success text-center mt-5 p-5">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you for shopping with us.</p>
+
+    <a asp-action="Index" class="btn back-home-btn mt-3">Back to Home</a>
+</div>
+
+@await Html.PartialAsync("_footer")
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900); /* fast-food theme */
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* ---------------- ORDER SUCCESS ---------------- */
+    .order-success {
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+        .order-success h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .order-success p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #fff8f0;
+        }
+
+    /* ---------------- BACK TO HOME BUTTON ---------------- */
+    .back-home-btn {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #ff9900, #ff4d4d);
+        color: #fff;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .back-home-btn:hover {
+            background: linear-gradient(135deg, #ff3300, #ffcc00);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+
+</style>

@@ -1,0 +1,181 @@
+﻿
+@await Html.PartialAsync("_header")
+<div class="checkout-container">
+
+    <!-- LEFT: ORDER INFO TABLE -->
+    <div class="order-info">
+        <h2>Checkout</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Product.Name</td>
+                        <td>@item.Quantity</td>
+                        <td>Rs @(item.Quantity* item.Product.Price)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- RIGHT: CUSTOMER INFO FORM -->
+    <div class="customer-form">
+        <h3>Customer Info</h3>
+        <form asp-action="PlaceOrder" method="post">
+            <div>
+                <label>First Name</label>
+                <input name="FirstName" class="form-control" value="@ViewBag.UserFirstName" required />
+            </div>
+
+            <div>
+                <label>Last Name</label>
+                <input name="LastName" class="form-control" value="@ViewBag.UserLastName" required />
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input name="Email" class="form-control" value="@ViewBag.UserEmail" required />
+            </div>
+
+            <div>
+                <label>Postal Address</label>
+                <textarea name="Address" class="form-control" required>@ViewBag.UserAddress</textarea>
+            </div>
+
+            <div>
+                <label>Payment Method</label>
+                <select name="PaymentMethod" class="form-control">
+                    <option>COD</option>
+                    <option>Card</option>
+                </select>
+            </div>
+
+            <button class="btn">Place Order</button>
+        </form>
+    </div>
+
+</div>
+<style>
+    /* ---------------- GLOBAL RESET ---------------- */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900);
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    /* ---------------- CONTAINER ---------------- */
+    .checkout-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 20px;
+        gap: 30px;
+        flex-wrap: wrap; /* responsive on small screens */
+    }
+
+    /* ---------------- ORDER INFO TABLE ---------------- */
+    .order-info {
+        flex: 1;
+        min-width: 300px;
+        background: #fff5e6;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+        .order-info h2 {
+            color: #ff4d4d;
+            margin-bottom: 15px;
+        }
+
+        .order-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .order-info table th,
+            .order-info table td {
+                border: 1px solid #ff9900;
+                padding: 8px 10px;
+                text-align: left;
+            }
+
+            .order-info table th {
+                background: #ff6600;
+                color: #fff;
+            }
+
+            .order-info table td {
+                background: #fff8f0;
+            }
+
+    /* ---------------- CUSTOMER FORM ---------------- */
+    .customer-form {
+        flex: 1;
+        min-width: 300px;
+        background: #fff5e6;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+        .customer-form h3 {
+            color: #ff4d4d;
+            margin-bottom: 15px;
+        }
+
+        .customer-form label {
+            font-weight: 600;
+            color: #ff3300;
+        }
+
+        .customer-form input,
+        .customer-form textarea,
+        .customer-form select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 2px solid #ff9900;
+            background: #fff8f0;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .customer-form input:focus,
+            .customer-form textarea:focus,
+            .customer-form select:focus {
+                border-color: #ff4d4d;
+                box-shadow: 0 0 8px rgba(255,153,0,0.4);
+            }
+
+        .customer-form button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #ff4d4d, #ff3300);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .customer-form button:hover {
+                transform: translateY(-2px);
+                background: linear-gradient(135deg, #ff6600, #cc0000);
+            } 
+</style>
+
+@await Html.PartialAsync("_footer")

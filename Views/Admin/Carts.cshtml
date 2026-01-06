@@ -1,0 +1,34 @@
+﻿@await Html.PartialAsync("_header")
+@model IEnumerable<WebApplication4.Models.Cart>
+@{
+    ViewBag.Title = "Carts";
+}
+<link rel="stylesheet" href="~/css/site.css" />
+<h2>Carts List</h2>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Added At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.User?.FirstName @c.User?.LastName</td>
+                <td>@c.Product?.Name</td>
+                <td>@c.Quantity</td>
+                <td>@c.AddedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("DeleteCart", "Admin", new { id = c.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@await Html.PartialAsync("_footer")

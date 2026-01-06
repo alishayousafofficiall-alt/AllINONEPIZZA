@@ -1,0 +1,38 @@
+﻿@await Html.PartialAsync("_header")
+@model List<WebApplication4.Models.Order>
+<link rel="stylesheet" href="~/css/site.css" />
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container my-5">
+    <h2>My Orders</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">You have no orders yet.</div>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Date</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.Id</td>
+                        <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                        <td>@order.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+@await Html.PartialAsync("_footer")

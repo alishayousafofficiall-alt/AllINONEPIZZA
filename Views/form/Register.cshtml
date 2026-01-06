@@ -1,0 +1,253 @@
+﻿@model WebApplication4.Models.Users
+<link rel="stylesheet" href="~/css/reg.css" />
+
+<div class="register-bg">
+    <div class="form-container shadow">
+
+        <div class="fb-form">
+            <h2>Create a new account</h2>
+            <p>It's quick and easy.</p>
+
+            <form asp-action="Register" method="post" enctype="multipart/form-data">
+
+                <div class="row">
+                    <div>
+                        <input asp-for="FirstName" placeholder="First name" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <input asp-for="LastName" placeholder="Surname" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <input type="number" asp-for="Age" placeholder="Age" min="12" class="form-control" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <label>Date of birth</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control"
+                           min="1900-01-01" max="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+
+                <label>Gender</label>
+                <div class="gender">
+                    <label><input type="radio" asp-for="Gender" value="Female" /> Female</label>
+                    <label><input type="radio" asp-for="Gender" value="Male" /> Male</label>
+                    <label><input type="radio" asp-for="Gender" value="Custom" /> Custom</label>
+                </div>
+                <span asp-validation-for="Gender" class="text-danger"></span>
+
+                <div>
+                    <input asp-for="Email" placeholder="Mobile number or email address" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <input asp-for="Password" type="password" placeholder="New password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <textarea asp-for="PostalAddress" placeholder="Enter postal address" class="form-control"></textarea>
+                    <span asp-validation-for="PostalAddress" class="text-danger"></span>
+                </div>
+
+                <p class="terms">
+                    People who use our service may have uploaded your contact information.
+                    By clicking Sign Up, you agree to our Terms, Privacy Policy and Cookies Policy.
+                </p>
+
+                <button type="submit" class="signup-btn">Sign Up</button>
+
+                <a asp-action="Login" asp-controller="form" class="login-link">
+                    Already have an account?
+                </a>
+            </form>
+        </div>
+
+        <div class="image-side">
+            <img src="~/images/reg2.png" />
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<style>
+    <style >
+    /* ---------------- GLOBAL RESET ---------------- */
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ---------------- BACKGROUND ---------------- */
+    .register-bg {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900); /* fast-food gradient */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* ---------------- MAIN CONTAINER ---------------- */
+    .form-container {
+        width: 760px; /* same as before */
+        max-width: 95%;
+        background: rgba(255, 245, 230, 0.95); /* warm cream background */
+        border-radius: 12px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    /* ---------------- LEFT FORM ---------------- */
+    .fb-form {
+        padding: 28px 34px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        /* ---------------- TITLES ---------------- */
+        .fb-form h2 {
+            margin-bottom: 5px;
+            color: #ff4d4d; /* vibrant red header */
+        }
+
+        .fb-form p {
+            margin-bottom: 12px;
+            color: #ff6600; /* warm subtext */
+        }
+
+    /* ---------------- ROW INPUTS ---------------- */
+    .row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .fb-form input,
+    .fb-form select,
+    .fb-form textarea {
+        width: 100%;
+        padding: 7px 9px;
+        border-radius: 6px;
+        border: 2px solid #ff9900; /* orange border */
+        box-sizing: border-box;
+        font-size: 13px;
+        background: #fff5e6; /* light warm background */
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+        .fb-form input:focus,
+        .fb-form select:focus,
+        .fb-form textarea:focus {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 8px rgba(255,153,0,0.4);
+        }
+
+    /* ---------------- LABEL ---------------- */
+    label {
+        font-size: 13px;
+        margin-bottom: 4px;
+        color: #ff3300;
+    }
+
+    /* ---------------- GENDER ---------------- */
+    .gender {
+        display: flex;
+        gap: 10px;
+        margin: 6px 0 8px;
+    }
+
+        .gender label {
+            border: 1px solid #ff9900;
+            border-radius: 6px;
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            background: #fff5e6;
+            cursor: pointer;
+        }
+
+        .gender input[type="radio"] {
+            accent-color: #ff4d4d;
+        }
+
+    /* ---------------- TERMS ---------------- */
+    .terms {
+        font-size: 11px;
+        color: #333;
+        margin: 8px 0;
+    }
+
+    /* ---------------- SIGNUP BUTTON ---------------- */
+    .signup-btn {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        background: linear-gradient(135deg, #ff4d4d, #ff3300); /* fast-food button */
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #ff6600, #cc0000);
+        }
+
+    /* ---------------- LOGIN LINK ---------------- */
+    .login-link {
+        margin-top: 8px;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        color: #ff4d4d;
+        font-size: 13px;
+    }
+
+    /* ---------------- RIGHT IMAGE ---------------- */
+    .image-side img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* ---------------- TEXTAREA ---------------- */
+    textarea {
+        resize: none;
+        height: 55px;
+    }
+
+    /* ---------------- FILE INPUT ---------------- */
+    input[type="file"] {
+        border: none;
+        margin-top: 5px;
+    }
+
+    /* ---------------- ERROR MESSAGES ---------------- */
+    .text-danger {
+        font-size: 13px;
+        color: red;
+        margin-bottom: 6px;
+        display: block;
+    }
+</style>
+
+</style>

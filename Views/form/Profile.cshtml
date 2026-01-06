@@ -1,0 +1,117 @@
+﻿@await Html.PartialAsync("_header")
+@model WebApplication4.Models.Users
+<link rel="stylesheet" href="~/css/site.css" />
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="profile-wrapper">
+    <div class="profile-card">
+        <h2 class="mb-4 text-center">My Profile</h2>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-success">@ViewBag.Message</div>
+        }
+
+        <form asp-action="Profile" method="post">
+            <div class="mb-3">
+                <label class="form-label">First Name</label>
+                <input class="form-control" asp-for="FirstName" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Last Name</label>
+                <input class="form-control" asp-for="LastName" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input class="form-control" asp-for="Email" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password (Leave blank to keep old)</label>
+                <input class="form-control" asp-for="Password" type="password" />
+            </div>
+
+            <button type="submit" class="btn-gradient w-100">
+                Update Profile
+            </button>
+        </form>
+    </div>
+</div>
+
+
+
+
+@await Html.PartialAsync("_footer")
+
+<style>
+    /* ===== PAGE BACKGROUND ===== */
+    .profile-wrapper {
+        min-height: calc(100vh - 120px); /* navbar + footer */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff4d4d, #ff9900); /* fast-food gradient */
+    }
+
+    /* ===== FORM CARD ===== */
+    .profile-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ff9900; /* solid orange */
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        color: #fff;
+    }
+
+        /* ===== HEADING ===== */
+        .profile-card h2 {
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* ===== LABELS ===== */
+        .profile-card label {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        /* ===== INPUTS ===== */
+        .profile-card .form-control {
+            border-radius: 8px;
+            border: none;
+            padding: 10px 12px;
+        }
+
+        /* ===== BUTTON ===== */
+        .profile-card .btn-gradient {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+    /* Gradient Button (Reusable) */
+    .btn-gradient {
+        background: linear-gradient(135deg, #ff9900, #ff4d4d);
+        color: #fff;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #000000, #ff3300);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+    </style>

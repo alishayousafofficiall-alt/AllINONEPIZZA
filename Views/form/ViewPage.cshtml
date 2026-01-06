@@ -1,0 +1,87 @@
+﻿<link rel="stylesheet" href="~/css/site.css" />
+@await Html.PartialAsync("_header")
+<link rel="stylesheet" href="~/css/site.css" />
+@{
+    var pages = ViewBag.Pages as List<WebApplication4.Models.PageContent> ?? new List<WebApplication4.Models.PageContent>();
+}
+
+
+    <div class="container my-5 page-section text-center">
+
+        <div class="image-area animate-on-load">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="circle-img-wrapper">
+                    <img src="@Url.Content(Model.ImageUrl)" alt="Banner Image" class="circle-img" />
+                    <div class="overlay"></div>
+                </div>
+            }
+        </div>
+
+        <div class="text-area mt-3 animate-on-load">
+            <h2>@Model.Title</h2>
+            <p class="fs-5">@Model.Content</p>
+        </div>
+
+    </div>
+
+
+
+
+
+<!-- ===================== -->
+<!-- REVIEW FORM -->
+<!-- ===================== -->
+@if (Model.Id == 5)
+{
+    <div class="container my-5 d-flex justify-content-center">
+        <div class="review-box" style="width: 500px;">
+
+            <h3 class="text-center mb-4">Leave a Review</h3>
+
+            <form asp-action="SubmitReview" method="post">
+
+                @if (TempData["ReviewSuccess"] != null)
+                {
+                    <div class="alert alert-success">@TempData["ReviewSuccess"]</div>
+                }
+
+                <input name="Name" class="form-control mb-3" placeholder="Your Name" required />
+
+                <!-- ⭐ STAR RATING SYSTEM -->
+                <div class="star-rating mb-3 text-center">
+
+                    <input type="radio" id="star5" name="Rating" value="5" required />
+                    <label for="star5" title="5 stars">★</label>
+
+                    <input type="radio" id="star4" name="Rating" value="4" />
+                    <label for="star4" title="4 stars">★</label>
+
+                    <input type="radio" id="star3" name="Rating" value="3" />
+                    <label for="star3" title="3 stars">★</label>
+
+                    <input type="radio" id="star2" name="Rating" value="2" />
+                    <label for="star2" title="2 stars">★</label>
+
+                    <input type="radio" id="star1" name="Rating" value="1" />
+                    <label for="star1" title="1 star">★</label>
+
+                </div>
+
+                <textarea name="Message" class="form-control mb-3" placeholder="Your Review" required></textarea>
+
+                <button type="submit" class="btn review-btn w-100">Submit Review</button>
+
+            </form>
+        </div>
+    </div>
+}
+
+
+@await Html.PartialAsync("_footer")
+
+
+
+
+
+

@@ -1,0 +1,217 @@
+/* ============================= */
+/* PAGE BANNER / CONTENT SECTION */
+/* ============================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff4d4d, #ff9900); /* fast-food gradient */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.page-section {
+    animation: fadeIn 0.8s ease;
+}
+
+.animate-on-load {
+    opacity: 0;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CIRCLE IMAGE */
+.circle-img-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+}
+
+.circle-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    transition: 0.4s;
+}
+
+.circle-img-wrapper:hover .circle-img {
+    transform: scale(1.05);
+}
+
+/* SLIGHT DARK OVERLAY */
+.overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.circle-img-wrapper:hover .overlay {
+    opacity: 1;
+}
+
+
+/* ============================
+   REVIEW FORM BOX
+============================ */
+.review-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+}
+
+/* ============================
+   STAR RATING
+============================ */
+.star-rating {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+}
+
+    .star-rating input {
+        display: none;
+    }
+
+    .star-rating label {
+        font-size: 32px;
+        color: #ccc;
+        cursor: pointer;
+        transition: 0.2s;
+        padding: 0 4px;
+    }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: gold;
+        }
+
+/* ============================
+   INPUTS & TEXTAREA
+============================ */
+.review-box .form-control {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: none;
+}
+
+.review-box textarea {
+    height: 130px;
+}
+
+/* ============================
+   SUBMIT BUTTON
+============================ */
+.review-btn {
+    background: linear-gradient(135deg, #ff9900, #ff4d4d);
+    color: #fff;
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+    .review-btn:hover {
+        background: linear-gradient(135deg, #000000, #ff3300);
+        color: #fff;
+    }
+
+
+
+footer {
+    flex-shrink: 0;
+    background-color: #8B5E3C;
+    color: white;
+    padding: 40px 0 20px 0;
+}
+
+    footer a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+    footer .social-icons a {
+        font-size: 1.5rem;
+        margin-right: 15px;
+        transition: transform 0.3s, color 0.3s;
+    }
+
+        footer .social-icons a:hover {
+            transform: scale(1.2);
+            color: #ffc107;
+        }
+
+
+
+
+
+
+/* ---------------- NAVBAR BLACK THEME ---------------- */
+.navbar {
+    background-color: #000000; /* black background */
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+    /* Navbar brand and links */
+    .navbar .navbar-brand,
+    .navbar a.nav-link {
+        color: #ffffff !important; /* white text */
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+        /* Hover and active state */
+        .navbar a.nav-link:hover,
+        .navbar .nav-item.active > a.nav-link {
+            color: #ff9900 !important; /* orange on hover or active */
+        }
+
+    /* Dropdown menu */
+    .navbar .dropdown-menu {
+        background-color: #111111; /* dark background for dropdown */
+    }
+
+    .navbar .dropdown-item {
+        color: #ffffff !important;
+    }
+
+        .navbar .dropdown-item:hover {
+            background-color: #ff9900; /* orange hover for dropdown items */
+            color: #000000 !important; /* text black on hover */
+        }
+
+    /* Buttons in navbar */
+    .navbar .btn {
+        background-color: #ff9900; /* orange button */
+        color: #000000;
+        border-radius: 8px;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .navbar .btn:hover {
+            background-color: #ffaa33; /* slightly lighter orange on hover */
+        }
